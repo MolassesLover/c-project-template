@@ -1,0 +1,24 @@
+--- a/CMakeLists.txt	2026-07-24 23:31:20.092901099 +0200
++++ b/CMakeLists.txt	2026-07-25 00:54:14.427168510 +0200
+@@ -59,6 +59,9 @@
+   include(CheckLinkerFlag)
+ endif()
+ 
++find_package(PkgConfig REQUIRED)
++pkg_check_modules(libucontext REQUIRED libucontext)
++
+ # Customize the build by passing "-D<option_name>=ON|OFF" in the command line.
+ option(BUILD_SHARED_LIBS "Build shared libraries" ON)
+ option(build_cord "Build cord library" ON)
+@@ -570,9 +573,9 @@
+         "${CMAKE_EXE_LINKER_FLAGS} -sASYNCIFY -sASYNCIFY_STACK_SIZE=128000")
+ endif()
+ 
+-add_library(gc ${SRC})
++add_library(gc STATIC ${SRC})
+ add_library(bdwgc::gc ALIAS gc)
+-target_link_libraries(gc PRIVATE ${THREADDLLIBS_LIST} ${ATOMIC_OPS_LIBS})
++target_link_libraries(gc PRIVATE ${THREADDLLIBS_LIST} ${ATOMIC_OPS_LIBS} -lucontext)
+ target_include_directories(gc INTERFACE
+         "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>"
+         "$<INSTALL_INTERFACE:include>")

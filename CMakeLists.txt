@@ -21,6 +21,10 @@ set(CMAKE_CXX_FLAGS "${PROGRAM_FLAGS_BASE}")
 set(CMAKE_FIND_LIBRARY_SUFFIXES ".a")
 set(BUILD_SHARED_LIBS OFF)
 
+if(NOT BUILD_SHARED_LIBS)
+	set(GC_BUILD_SHARED_LIBS OFF)
+endif()
+
 set(ENTRY
     src/main.c
 )
@@ -32,6 +36,11 @@ SET(SOURCE_FILES
 SET(HEADER_FILES
     include/program.h
 )
+
+find_package(PkgConfig REQUIRED)
+find_package(BDWgc REQUIRED)
+
+pkg_check_modules(libucontext REQUIRED libucontext)
 
 macro(link_base LINK_TARGET)
     if(NOT BUILD_SHARED_LIBS)
@@ -46,7 +55,7 @@ endmacro()
 
 macro(link LINK_TARGET)
     link_base(${LINK_TARGET})
-    target_link_libraries(${LINK_TARGET} PRIVATE programlib)
+    target_link_libraries(${LINK_TARGET} PRIVATE programlib BDWgc::gc -lucontext)
 endmacro()
 
 add_library(programlib ${SOURCE_FILES} ${HEADER_FILES})

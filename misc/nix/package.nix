@@ -1,4 +1,12 @@
-{ llvmPackages, cmake, ninja, musl }:
+{
+  llvmPackages,
+  cmake,
+  ninja,
+  musl,
+  boehmgc,
+  libucontext,
+  pkg-config,
+}:
 
 llvmPackages.stdenv.mkDerivation (finalAttrs: {
   pname = "program";
@@ -6,6 +14,16 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: {
 
   src = ../../.;
 
-  nativeBuildInputs = [ musl llvmPackages.clang cmake ninja ];
+  nativeBuildInputs = [
+    llvmPackages.clang
+    cmake
+    ninja
+    pkg-config
+  ];
+
+  buildInputs = [
+    boehmgc
+    libucontext
+    musl
+  ];
 })
-  
